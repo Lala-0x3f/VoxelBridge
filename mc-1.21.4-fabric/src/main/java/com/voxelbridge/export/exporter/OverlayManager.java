@@ -393,8 +393,8 @@ public final class OverlayManager {
             }
         }
 
-        if (allowBlockTint && quad.getColorIndex() >= 0) {
-            int argb = ClientAccessHolder.get().getMinecraft().getBlockColors().getColor(state, level, pos, quad.getColorIndex());
+        if (allowBlockTint && quad.getTintIndex() >= 0) {
+            int argb = ClientAccessHolder.get().getMinecraft().getBlockColors().getColor(state, level, pos, quad.getTintIndex());
             return (argb == -1) ? 0xFFFFFFFF : argb;
         }
 

@@ -1,6 +1,6 @@
 # VoxelBridge
 
-Client-side NeoForge mod that exports Minecraft blocks, fluids, and block entities to glTF 2.0 with biome tinting and packed/individual texture workflows.
+Client-side Fabric mod that exports Minecraft blocks, fluids, and block entities to glTF 2.0 with biome tinting and packed/individual texture workflows.
 
 ## Features
 - Select a region in-world and export it to glTF.
@@ -10,13 +10,14 @@ Client-side NeoForge mod that exports Minecraft blocks, fluids, and block entiti
 - Timestamped export folders under `export/`.
 
 ## Requirements
-- Minecraft 1.21.1
-- NeoForge 21.1.x 
+- Minecraft 1.21.4
+- Fabric Loader（见 `gradle.properties`）
+- Fabric API（见 `gradle.properties`）
 - Java 21
 
 ## Install
 1) Download the built jar (or build it yourself, see below).
-2) Drop it into `mods/` of your NeoForge 1.21.1 instance.
+2) Drop it into `mods/` of your Fabric 1.21.4 instance.
 3) Launch the game; this is a client-side tool only
 
 ## Usage

@@ -74,14 +74,19 @@ public final class MinecraftTextureAccess implements TextureAccess<Sprite> {
             }
             var res = resOpt.get();
             Optional<AnimationResourceMetadata> metaOpt =
-                res.getMetadata().decode(AnimationResourceMetadata.READER);
+                res.getMetadata().decode(AnimationResourceMetadata.SERIALIZER);
             AnimationResourceMetadata meta = metaOpt.orElse(null);
             if (meta == null) {
                 return null;
             }
             List<AnimationMetadata.FrameTiming> timings = new ArrayList<>();
-            meta.forEachFrame((idx, time) -> timings.add(new AnimationMetadata.FrameTiming(idx, time)));
-            return new AnimationMetadata(meta.getDefaultFrameTime(), timings, meta.shouldInterpolate(), 0, 0);
+            int defaultFrameTime = meta.defaultFrameTime();
+            meta.frames().ifPresent(frames -> {
+                for (var frame : frames) {
+                    timings.add(new AnimationMetadata.FrameTiming(frame.index(), frame.getTime(defaultFrameTime)));
+                }
+            });
+            return new AnimationMetadata(defaultFrameTime, timings, meta.interpolate(), 0, 0);
         } catch (Exception ignored) {
             return null;
         }

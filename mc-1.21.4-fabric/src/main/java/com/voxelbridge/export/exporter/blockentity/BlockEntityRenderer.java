@@ -15,7 +15,6 @@ import com.voxelbridge.platform.render.capture.RenderCaptureUtil;
 import com.voxelbridge.util.debug.LogModule;
 import com.voxelbridge.util.debug.VoxelBridgeLogger;
 import net.minecraft.block.entity.BlockEntity;
-import net.minecraft.client.render.OverlayTexture;
 import net.minecraft.client.render.block.entity.BlockEntityRenderDispatcher;
 import net.minecraft.client.texture.Sprite;
 import net.minecraft.client.util.math.MatrixStack;
@@ -151,17 +150,11 @@ public final class BlockEntityRenderer {
             }
 
             VoxelBridgeLogger.debug(LogModule.BLOCKENTITY,
-                "[BlockEntityRenderer][renderDirect] Calling dispatcher.renderEntity()...");
-            dispatcher.renderEntity(
-                blockEntity,
-                matrices,
-                captureBuffer,
-                0xF000F0,
-                OverlayTexture.DEFAULT_UV
-            );
+                "[BlockEntityRenderer][renderDirect] Calling dispatcher.render()...");
+            dispatcher.render(blockEntity, 0.0f, matrices, captureBuffer);
 
             VoxelBridgeLogger.debug(LogModule.BLOCKENTITY,
-                "[BlockEntityRenderer][renderDirect] dispatcher.renderEntity() returned, flushing buffer...");
+                "[BlockEntityRenderer][renderDirect] dispatcher.render() returned, flushing buffer...");
             captureBuffer.flush();
 
             boolean hadGeometry = captureBuffer.hadGeometry();

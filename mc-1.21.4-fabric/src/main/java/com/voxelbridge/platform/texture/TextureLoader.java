@@ -163,7 +163,7 @@ public final class TextureLoader {
             for (int y = 0; y < size; y++) {
                 for (int x = 0; x < size; x++) {
                     int color = MapColor.getRenderColor(colors[idx++] & 0xFF);
-                    nativeImg.setColor(x, y, color);
+                    nativeImg.setColorArgb(x, y, color);
                 }
             }
             return nativeImageToBufferedImage(nativeImg);
@@ -213,12 +213,7 @@ public final class TextureLoader {
         for (int y = 0; y < h; y++) {
             int rowOffset = y * w;
             for (int x = 0; x < w; x++) {
-                int c = nativeImg.getColor(x, y);
-                int a = (c >>> 24) & 0xFF;
-                int r = c & 0xFF;
-                int g = (c >>> 8) & 0xFF;
-                int b = (c >>> 16) & 0xFF;
-                allPixels[rowOffset + x] = (a << 24) | (r << 16) | (g << 8) | b;
+                allPixels[rowOffset + x] = nativeImg.getColorArgb(x, y);
             }
         }
 

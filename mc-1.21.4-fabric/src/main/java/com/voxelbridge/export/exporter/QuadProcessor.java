@@ -146,8 +146,8 @@ public final class QuadProcessor {
      * Computes tint color from block colors. Returns -1 if no tint logic exists.
      */
     private int computeTintColor(BlockState state, BlockPos pos, BakedQuad quad) {
-        if (quad.getColorIndex() < 0) return -1;
-        return ClientAccessHolder.get().getMinecraft().getBlockColors().getColor(state, level, pos, quad.getColorIndex());
+        if (quad.getTintIndex() < 0) return -1;
+        return ClientAccessHolder.get().getMinecraft().getBlockColors().getColor(state, level, pos, quad.getTintIndex());
     }
 
     private boolean hasBakedColors(int[] colors) {

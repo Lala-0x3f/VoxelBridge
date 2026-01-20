@@ -173,11 +173,9 @@ public final class EntityTextureResolver implements TextureResolver<Entity> {
             }
             TextureLoader.registerMapState(mapId.id(), mapState);
             MinecraftClient client = MinecraftClient.getInstance();
-            MapRenderer mapRenderer = client != null && client.gameRenderer != null
-                ? client.gameRenderer.getMapRenderer()
-                : null;
+            MapRenderer mapRenderer = client != null ? client.getMapRenderer() : null;
             if (mapRenderer != null) {
-                mapRenderer.updateTexture(mapId, mapState);
+                mapRenderer.update(mapId, mapState, new net.minecraft.client.render.MapRenderState());
                 VoxelBridgeLogger.debug(LogModule.MAP, String.format(
                     "[Map] updated renderer=%s mapId=%s",
                     mapRenderer.getClass().getSimpleName(), mapId.asString()));

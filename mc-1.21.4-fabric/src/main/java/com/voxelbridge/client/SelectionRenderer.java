@@ -9,7 +9,7 @@ import net.minecraft.client.render.RenderLayer;
 import net.minecraft.client.font.TextRenderer;
 import net.minecraft.client.render.VertexConsumer;
 import net.minecraft.client.render.VertexConsumerProvider;
-import net.minecraft.client.render.WorldRenderer;
+import net.minecraft.client.render.VertexRendering;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.text.Text;
 import net.minecraft.util.math.BlockPos;
@@ -54,7 +54,7 @@ public final class SelectionRenderer {
     private static void renderBox(net.minecraft.client.util.math.MatrixStack matrices, net.minecraft.client.render.VertexConsumer consumer,
                                   BlockPos pos, float r, float g, float b, float a) {
         Box box = new Box(pos).expand(0.002);
-        WorldRenderer.drawBox(matrices, consumer, box, r, g, b, a);
+        VertexRendering.drawBox(matrices, consumer, box, r, g, b, a);
     }
 
     private static void renderSelectionBox(net.minecraft.client.util.math.MatrixStack matrices, net.minecraft.client.render.VertexConsumer consumer,
@@ -68,7 +68,7 @@ public final class SelectionRenderer {
         int maxZ = Math.max(pos1.getZ(), pos2.getZ()) + 1;
 
         Box box = new Box(minX, minY, minZ, maxX, maxY, maxZ);
-        WorldRenderer.drawBox(matrices, consumer, box, r, g, b, a);
+        VertexRendering.drawBox(matrices, consumer, box, r, g, b, a);
     }
 
     private static void renderChunkStatus(net.minecraft.client.util.math.MatrixStack matrices, net.minecraft.client.render.VertexConsumer consumer,
@@ -116,7 +116,7 @@ public final class SelectionRenderer {
             }
 
             Box chunkBox = new Box(boxMinX, boxMinY, boxMinZ, boxMaxX, boxMaxY, boxMaxZ);
-            WorldRenderer.drawBox(matrices, consumer, chunkBox, r, g, b, 0.35f);
+            VertexRendering.drawBox(matrices, consumer, chunkBox, r, g, b, 0.35f);
         }
     }
 

@@ -110,7 +110,7 @@ public final class BlockExporter {
         if (state.isAir()) return;
 
         // Vanilla random offset (grass, fern, etc.)
-        Vec3d randomOffset = vanillaRandomTransformEnabled ? state.getModelOffset(level, pos) : Vec3d.ZERO;
+        Vec3d randomOffset = vanillaRandomTransformEnabled ? state.getModelOffset(pos) : Vec3d.ZERO;
 
         // Export fluid
         FluidState fluidState = state.getFluidState();
@@ -146,7 +146,7 @@ public final class BlockExporter {
 
         // Occlusion culling for opaque blocks
         // Use isOpaqueFullCube for visual transparency (Glass claims Solid but is NOT Opaque)
-        boolean isOpaque = state.isOpaqueFullCube(level, pos);
+        boolean isOpaque = state.isOpaqueFullCube();
         if (isOpaque && isFullyOccluded(pos)) return;
 
         // Get quads via Adapter (handles Fabric API internally)
@@ -223,7 +223,7 @@ public final class BlockExporter {
                 // STRICTLY restrict this to neighbors that are NOT opaque.
                 // If neighbor is Opaque (e.g. Stone), we MUST keep the face (Boundary protection),
                 // unless we are also opaque (handled by Priority 3).
-                if (ctmCompactCulling && !neighbor.isOpaqueFullCube(level, mutablePos) && state.isSideInvisible(neighbor, dir)) {
+                if (ctmCompactCulling && !neighbor.isOpaqueFullCube() && state.isSideInvisible(neighbor, dir)) {
                     continue;
                 }
 
@@ -251,7 +251,7 @@ public final class BlockExporter {
 
             // Priority 2: Use isSideInvisible for CTM/compact transparent blocks.
             // STRICTLY restrict this to neighbors that are NOT opaque.
-            if (ctmCompactCulling && !neighbor.isOpaqueFullCube(level, mutablePos) && state.isSideInvisible(neighbor, dir)) {
+            if (ctmCompactCulling && !neighbor.isOpaqueFullCube() && state.isSideInvisible(neighbor, dir)) {
                 return true;
             }
 
@@ -455,7 +455,7 @@ public final class BlockExporter {
             }
         }
 
-        return state.isOpaqueFullCube(level, neighbor);
+        return state.isOpaqueFullCube();
     }
 
     private long computeBushSeed(BlockPos pos) {

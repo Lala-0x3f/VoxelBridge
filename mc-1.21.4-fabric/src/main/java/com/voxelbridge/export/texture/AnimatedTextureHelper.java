@@ -224,7 +224,7 @@ public final class AnimatedTextureHelper {
                 return null;
             }
             var contents = sprite.getContents();
-            var metaOpt = contents.getMetadata().decode(AnimationResourceMetadata.READER);
+            var metaOpt = contents.getMetadata().decode(AnimationResourceMetadata.SERIALIZER);
             AnimationResourceMetadata meta = metaOpt.orElse(null);
             if (meta == null) {
                 return null;
@@ -413,8 +413,13 @@ public final class AnimatedTextureHelper {
 
     private static AnimationMetadata toCoreMetadata(AnimationResourceMetadata meta) {
         List<AnimationMetadata.FrameTiming> timings = new ArrayList<>();
-        meta.forEachFrame((idx, time) -> timings.add(new AnimationMetadata.FrameTiming(idx, time)));
-        return new AnimationMetadata(meta.getDefaultFrameTime(), timings, meta.shouldInterpolate(), 0, 0);
+        int defaultFrameTime = meta.defaultFrameTime();
+        meta.frames().ifPresent(frames -> {
+            for (var frame : frames) {
+                timings.add(new AnimationMetadata.FrameTiming(frame.index(), frame.getTime(defaultFrameTime)));
+            }
+        });
+        return new AnimationMetadata(defaultFrameTime, timings, meta.interpolate(), 0, 0);
     }
 
 }

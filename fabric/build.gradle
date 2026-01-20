@@ -1,0 +1,81 @@
+plugins {
+    id 'fabric-loom'
+    id 'maven-publish'
+}
+
+def activeMc = (project.findProperty('active_fabric_mc') ?: project.findProperty('fabric_minecraft_version'))?.toString()
+if (!activeMc) {
+    throw new GradleException("缺少 active_fabric_mc 或 fabric_minecraft_version")
+}
+
+def activeSourceRoot = rootProject.file("mc-${activeMc}-fabric")
+if (!activeSourceRoot.exists()) {
+    throw new GradleException("找不到 Fabric 源码目录：${activeSourceRoot}")
+}
+
+group = project.property('mod_group_id')
+version = project.property('mod_version')
+
+base {
+    archivesName = project.property('mod_id')
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+    withSourcesJar()
+}
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://maven.fabricmc.net' }
+}
+
+sourceSets {
+    main {
+        java.srcDir activeSourceRoot.toPath().resolve('src/main/java').toFile()
+        resources.srcDir activeSourceRoot.toPath().resolve('src/main/resources').toFile()
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.property('fabric_minecraft_version')}"
+    mappings "net.fabricmc:yarn:${project.property('fabric_yarn_mappings')}:v2"
+
+    modImplementation "net.fabricmc:fabric-loader:${project.property('fabric_loader_version')}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.property('fabric_api_version')}"
+
+    implementation "ar.com.hjg:pngj:2.1.0"
+    implementation "net.sf.trove4j:trove4j:3.0.3"
+    implementation "de.javagl:jgltf-model:2.0.4"
+    implementation "de.javagl:jgltf-impl-v2:2.0.4"
+
+    implementation project(':core')
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 21
+}
+
+processResources {
+    def props = [
+        mod_id: project.property('mod_id'),
+        mod_name: project.property('mod_name'),
+        mod_version: project.property('mod_version'),
+        mod_description: project.property('mod_description'),
+        mod_authors: project.property('mod_authors'),
+        mod_license: project.property('mod_license'),
+        fabric_minecraft_version: project.property('fabric_minecraft_version'),
+        fabric_loader_version: project.property('fabric_loader_version')
+    ]
+    inputs.properties(props)
+
+    filesMatching('fabric.mod.json') {
+        expand(props)
+    }
+}
+
+jar {
+    from(rootProject.file('LICENSE')) {
+        rename { "${it}_${project.property('mod_id')}" }
+    }
+}

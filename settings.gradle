@@ -3,6 +3,9 @@ pluginManagement {
         gradlePluginPortal()
         maven { url = 'https://maven.fabricmc.net' }
     }
+    plugins {
+        id 'fabric-loom' version '1.15.1'
+    }
 }
 
 plugins {
@@ -10,4 +13,4 @@ plugins {
 }
 
 include ':fabric'
-include ':mc-1.21.1-fabric'
+include ':core'

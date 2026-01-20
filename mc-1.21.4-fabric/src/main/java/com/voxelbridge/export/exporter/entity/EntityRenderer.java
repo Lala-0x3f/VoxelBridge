@@ -111,7 +111,7 @@ public final class EntityRenderer {
             }
 
             EntityRenderDispatcher dispatcher = ctx.getMc().getEntityRenderDispatcher();
-            net.minecraft.client.render.entity.EntityRenderer<? super Entity> renderer =
+            net.minecraft.client.render.entity.EntityRenderer<? super Entity, ?> renderer =
                 dispatcher.getRenderer(entity);
             if (renderer == null) {
                 VoxelBridgeLogger.error(LogModule.ENTITY, String.format(
@@ -146,7 +146,6 @@ public final class EntityRenderer {
             matrices.translate(finalX, finalY, finalZ);
 
             CaptureBuffer captureBuffer = new CaptureBuffer(ctx, sceneSink, offsetX, offsetY, offsetZ, entity);
-            float partial = 0f;
             float yaw = entity.getYaw();
             if (VoxelBridgeLogger.isDebugEnabled(LogModule.ENTITY)) {
                 VoxelBridgeLogger.debug(LogModule.ENTITY, String.format(
@@ -170,7 +169,6 @@ public final class EntityRenderer {
                         0.0,
                         0.0,
                         yaw,
-                        partial,
                         matrices,
                         captureBuffer,
                         packedLight
