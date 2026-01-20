@@ -56,6 +56,14 @@ tasks.withType(JavaCompile).configureEach {
     options.release = 21
 }
 
+jar {
+    from(project(':core').sourceSets.main.output)
+}
+
+tasks.named('sourcesJar').configure {
+    from(project(':core').sourceSets.main.allSource)
+}
+
 processResources {
     def props = [
         mod_id: project.property('mod_id'),
