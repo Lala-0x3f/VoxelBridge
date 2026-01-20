@@ -14,12 +14,13 @@ if (!activeSourceRoot.exists()) {
 }
 
 def modId = project.property('mod_id').toString()
+def artifactMcVersion = activeMc
 
 group = project.property('mod_group_id')
 version = project.property('mod_version')
 
 base {
-    archivesName = modId
+    archivesName = "${modId}-fabric-${artifactMcVersion}"
 }
 
 java {
