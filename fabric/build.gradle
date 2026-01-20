@@ -13,11 +13,13 @@ if (!activeSourceRoot.exists()) {
     throw new GradleException("找不到 Fabric 源码目录：${activeSourceRoot}")
 }
 
+def modId = project.property('mod_id').toString()
+
 group = project.property('mod_group_id')
 version = project.property('mod_version')
 
 base {
-    archivesName = project.property('mod_id')
+    archivesName = modId
 }
 
 java {
@@ -84,6 +86,6 @@ processResources {
 
 jar {
     from(rootProject.file('LICENSE')) {
-        rename { "${it}_${project.property('mod_id')}" }
+        rename { fileName -> "${fileName}_${modId}" }
     }
 }
